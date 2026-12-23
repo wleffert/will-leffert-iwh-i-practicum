@@ -6,17 +6,16 @@ html
         link(rel="stylesheet", href="/css/style.css")
     body    
         h1 Companies
+        a(href="/add-company") Add a new company
         table
             thead
                 tr
                     th Name
                     th Theme Song
-                    th Last Seen on TV
                     th Survived the Disco Era
             tbody
                 each company in data
                     tr
-                        td= company.properties.name
+                        td= company.properties.entity_name
                         td #{company.properties.theme_song} (#[a(href=`/update-company?id=${company.id}`) Edit])
-                        td= company.properties.last_seen_on_tv
                         td= company.properties.survived_the_disco_era === 'true' ? '✓' : ''

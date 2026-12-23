@@ -11,12 +11,10 @@ app.use(express.json());
 // * Please DO NOT INCLUDE the private app access token in your repo. Don't do this practicum in your normal account.
 const PRIVATE_APP_ACCESS = process.env.ACCESS_TOKEN;
 
-// TODO: ROUTE 1 - Create a new app.get route for the homepage to call your custom object data. Pass this data along to the front-end and create a new pug template in the views folder.
-
 app.get('/', async (req, res) => {
-    const companies = 'https://api.hubapi.com/crm/v3/objects/companies';
+    const companies = 'https://api.hubapi.com/crm/v3/objects/2-75433697';
     const params = {
-        properties: 'name,theme_song,survived_the_disco_era,last_seen_on_tv'
+        properties: 'entity_name,theme_song,survived_the_disco_era'
     };
     const headers = {
         Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
@@ -31,12 +29,10 @@ app.get('/', async (req, res) => {
     }
 });
 
-// TODO: ROUTE 2 - Create a new app.get route for the form to create or update new custom object data. Send this data along in the next route.
-
 app.get('/update-company', async (req, res) => {
-    const url = `https://api.hubapi.com/crm/v3/objects/companies/${req.query.id}`;
+    const url = `https://api.hubapi.com/crm/v3/objects/2-75433697/${req.query.id}`;
     const headers = { Authorization: `Bearer ${PRIVATE_APP_ACCESS}` };
-    const params = { properties: 'name,theme_song' };
+    const params = { properties: 'entity_name,theme_song' };
     try {
         const resp = await axios.get(url, { headers, params });
         res.render('update-company', { title: 'Update Company | HubSpot APIs', company: resp.data });
@@ -45,10 +41,8 @@ app.get('/update-company', async (req, res) => {
     }
 });
 
-// TODO: ROUTE 3 - Create a new app.post route for the custom objects form to create or update your custom object data. Once executed, redirect the user to the homepage.
-
 app.post('/update-company', async (req, res) => {
-    const url = `https://api.hubapi.com/crm/v3/objects/companies/${req.query.id}`;
+    const url = `https://api.hubapi.com/crm/v3/objects/2-75433697/${req.query.id}`;
     const headers = {
         Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
         'Content-Type': 'application/json'
@@ -56,6 +50,29 @@ app.post('/update-company', async (req, res) => {
     const update = { properties: { theme_song: req.body.theme_song } };
     try {
         await axios.patch(url, update, { headers });
+        res.redirect('/');
+    } catch (error) {
+        console.error(error);
+    }
+});
+
+app.get('/add-company', async (req, res) => {
+    res.render('add-company', { title: 'Add Company | HubSpot APIs' });
+});
+
+app.post('/add-company', async (req, res) => {
+    const url = `https://api.hubapi.com/crm/v3/objects/2-75433697`;
+    const headers = {
+        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
+        'Content-Type': 'application/json'
+    };
+    const newRecord = { properties: { 
+        entity_name: req.body.entity_name,
+        theme_song: req.body.theme_song,
+        survived_the_disco_era: req.body.survived_the_disco_era === 'true' ? 'true' : 'false'
+    } };
+    try {
+        await axios.post(url, newRecord, { headers });
         res.redirect('/');
     } catch (error) {
         console.error(error);

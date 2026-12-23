@@ -7,7 +7,7 @@ html
     body
         .form-wrapper
             h1 Update Company
-            p Company: #{company.properties.name}
+            p Company: #{company.properties.entity_name}
             p Current theme song: #{company.properties.theme_song || 'None yet'}
             form(method="POST" action=`/update-company?id=${company.id}`)
                 label(for="theme_song") New theme song
