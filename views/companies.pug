@@ -11,5 +11,6 @@ html
                 .card 
                     h2.card__name #{company.properties.name}
                     p.card__email #{company.properties.theme_song}
+                    a(href=`/update-company?id=${company.id}`) Update theme song
                     p.card__email #{company.properties.survived_the_disco_era}
                     p.card__email #{company.properties.last_seen_on_tv}
