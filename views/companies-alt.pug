@@ -1,0 +1,22 @@
+doctype html
+html 
+    head 
+        title= `${title}`
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet", href="/css/style.css")
+    body    
+        .contentWrapper
+            h1 Companies
+            a(href="/add-company") Add a new company
+            table.companyList
+                thead
+                    tr
+                        th Name
+                        th Theme Song
+                        th Survived the Disco Era
+                tbody
+                    each company in data
+                        tr
+                            td= company.properties.entity_name
+                            td #{company.properties.theme_song} (#[a(href=`/update-company?id=${company.id}`) Edit])
+                            td= company.properties.survived_the_disco_era === 'true' ? '✓' : ''

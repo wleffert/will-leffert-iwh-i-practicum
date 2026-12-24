@@ -1,0 +1,17 @@
+doctype html
+html 
+    head 
+        title= `${title}`
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet", href="/css/style.css")
+    body   
+        .contentWrapper // Not really using this template, but figured I'd keep it for giggles
+            h1 Companies
+            .cards 
+                each company in data
+                    .card 
+                        h2.card__name #{company.properties.name}
+                        p.card__email #{company.properties.theme_song}
+                        a(href=`/update-company?id=${company.id}`) Update theme song
+                        p.card__email #{company.properties.survived_the_disco_era}
+                        p.card__email #{company.properties.last_seen_on_tv}
