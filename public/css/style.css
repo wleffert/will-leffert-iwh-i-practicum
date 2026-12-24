@@ -7,7 +7,12 @@ body, * {
 }
 
 h1 {
-    margin: 1rem;
+    margin: 20px 0;
+}
+
+.contentWrapper {
+    max-width: 750px;
+    margin: auto;
 }
 
 .cards {
@@ -57,12 +62,13 @@ input[type="submit"] {
     margin-top: 10px;
 }
 
-table {
+.companyList {
     border-collapse: collapse;
     width: 100%;
+    margin: 20px auto;
 }
 
-th, td {
+.companyList th, .companyList td {
     border: 1px solid #ccc;
     padding: 8px 12px;
     text-align: left;

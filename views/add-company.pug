@@ -5,14 +5,15 @@ html
         meta(name="viewport" content="width=device-width, initial-scale=1")
         link(rel="stylesheet", href="/css/style.css")
     body
-        .form-wrapper
-            h1 Add Company
-            form(method="POST" action=`/add-company`)
-                label(for="entity_name") Looming Corporate Entity Name
-                input#entity_name(type="text" name="entity_name" required)
-                label(for="theme_song") Theme song
-                input#theme_song(type="text" name="theme_song" required)
-                label(for="survived_the_disco_era") Survived the disco era
-                input#survived_the_disco_era(type="checkbox" name="survived_the_disco_era" value="true")
-                input(type="submit" value="Add")
-            a(href="/") Back to companies
+        .contentWrapper
+            .form-wrapper
+                h1 Add Company
+                form(method="POST" action=`/add-company`)
+                    label(for="entity_name") Looming Corporate Entity Name
+                    input#entity_name(type="text" name="entity_name" required)
+                    label(for="theme_song") Theme song
+                    input#theme_song(type="text" name="theme_song" required)
+                    label(for="survived_the_disco_era") Survived the disco era
+                    input#survived_the_disco_era(type="checkbox" name="survived_the_disco_era" value="true")
+                    input(type="submit" value="Add")
+                a(href="/") Back to companies
