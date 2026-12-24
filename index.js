@@ -58,7 +58,7 @@ app.post('/update-company', async (req, res) => {
     }
 });
 
-// Add company routes; I want to keep these separate because I prefer the separate context and avoiding excess conditionals and cramming everything into just one for a simple project here. 
+// Add company routes; I want to keep these separate because I prefer the separate context and avoiding excess conditionals and cramming everything into just one for a simple project here. Readability wins over fewer lines.
 app.get('/add-company', async (req, res) => {
     res.render('add-company', { title: 'Add Looming Corporate Entity | HubSpot APIs' });
 });
